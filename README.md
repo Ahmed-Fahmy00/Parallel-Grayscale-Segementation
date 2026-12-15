@@ -46,6 +46,9 @@ mpiexec -n 4 main.exe
 
 Do not `cd Parallel-Grayscale-Segementation` if the command prompt is already in the project folder. If you are elsewhere, change directory using the full project path first:
 
+```powershell
+cd "C:\path\to\Parallel-Grayscale-Segementation"
+```
 
 The input and output paths are relative to the current working directory, so run from the project folder. The default input is `datasets/input/1.png`; the output folder `datasets/output` should exist.
 
@@ -59,8 +62,8 @@ Edit these constants in `main.cpp` and rebuild to change the run:
 | `INPUT_IMAGE_PATH` | `datasets/input/1.png` | Input image path                                          |
 | `OUTPUT_DIRECTORY` |      `datasets/output` | Existing directory for result PNGs                        |
 | `RGB_MODE`         |                `false` | `false` converts to grayscale; `true` clusters RGB values |
-| `THREAD_COUNT`     |                    `5` | OpenMP thread count                                       |
-| `CLUSTER_COUNT`    |                    `0` | Cluster count; zero selects it automatically              |
+| `THREAD_COUNT`     |                    `4` | OpenMP thread count                                       |
+| `CLUSTER_COUNT`    |                    `3` | Cluster count; zero selects it automatically              |
 | `MAX_ITERATIONS`   |                  `100` | Maximum K-means iterations                                |
 | `TOLERANCE`        |                 `0.01` | Centroid movement threshold for convergence               |
 

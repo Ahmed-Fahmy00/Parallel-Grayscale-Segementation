@@ -13,6 +13,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <stdexcept>
+#include <unistd.h>
 #include <omp.h>
 #include <mpi.h>
 
@@ -45,6 +46,19 @@ const int THREAD_COUNT = 4;
 const int CLUSTER_COUNT = 3;
 const int MAX_ITERATIONS = 100;
 const double TOLERANCE = 0.01;
+
+// Barrier that sleeps between checks. A plain MPI_Barrier may busy-wait, so ranks waiting for
+// rank 0 would take CPU from its sequential and OpenMP runs and distort the timing comparison.
+void wait_for_all_ranks(){
+    MPI_Request request;
+    MPI_Ibarrier(MPI_COMM_WORLD, &request);
+    int done = 0;
+    MPI_Test(&request, &done, MPI_STATUS_IGNORE);
+    while (!done) {
+        usleep(1000);
+        MPI_Test(&request, &done, MPI_STATUS_IGNORE);
+    }
+}
 
 int main(int argc, char** argv){
     MPI_Init(&argc, &argv);
@@ -116,7 +130,8 @@ int main(int argc, char** argv){
             save_image(omp_res, omp_out);
         }
 
-        // 3. Run MPI distributed K-means
+        // 3. Run MPI distributed K-means (other ranks sleep here until rank 0 finishes steps 1 and 2)
+        wait_for_all_ranks();
         if (rank == 0) cout << "\n--- 3. Running MPI ---\n";
         Image mpi_res = run_mpi(image, options, &mpi_timing);
         if (rank == 0 && !mpi_res.pixels.empty()) {
