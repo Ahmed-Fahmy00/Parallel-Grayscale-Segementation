@@ -39,11 +39,11 @@ using namespace std;
 #include "src/mpi.cpp"
 
 const Mode EXECUTION_MODE = Mode::All;
-const string INPUT_IMAGE_PATH = "datasets/input/1.png";
+const string INPUT_IMAGE_PATH = "datasets/input/10.jpg";
 const string OUTPUT_DIRECTORY = "datasets/output";
-const bool RGB_MODE = false;  // false = grayscale, true = RGB
+const bool RGB_MODE = false; // false = grayscale, true = RGB
 const int THREAD_COUNT = 4;
-const int CLUSTER_COUNT = 3;
+const int CLUSTER_COUNT = 6; // 0 = auto estimate K
 const int MAX_ITERATIONS = 100;
 const double TOLERANCE = 0.01;
 
